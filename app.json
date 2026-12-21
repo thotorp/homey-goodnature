@@ -54,6 +54,13 @@
   "bugs": {
     "url": "https://github.com/thotorp/homey-goodnature/issues"
   },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "torpthomas"
+      }
+    }
+  },
   "capabilities": {
     "kills": {
       "type": "number",
