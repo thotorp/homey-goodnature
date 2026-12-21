@@ -31,6 +31,8 @@ class TrapDevice extends Homey.Device {
   }
 
   async _fetchTrap() {
+    // No session token yet (e.g. first run after an update) — sign in first.
+    if (!this._api.token) await this._reauth();
     let data;
     try {
       data = await this._api.getData();
@@ -85,10 +87,12 @@ class TrapDevice extends Homey.Device {
     if (typeof prevKills === 'number' && a.kills > prevKills) {
       this.driver.killTrigger.trigger(this, { kills: a.kills }).catch((e) => this.error('kill trigger', e));
     }
-    if (co2LowNow && !prevCo2Low) {
+    // `=== false` so the first poll (when the value is still null) only sets a
+    // baseline; the trigger fires on a later known false -> true transition.
+    if (co2LowNow && prevCo2Low === false) {
       this.driver.co2LowTrigger.trigger(this).catch((e) => this.error('co2 trigger', e));
     }
-    if (lureLowNow && !prevLureLow) {
+    if (lureLowNow && prevLureLow === false) {
       this.driver.lureLowTrigger.trigger(this).catch((e) => this.error('lure trigger', e));
     }
   }
