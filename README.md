@@ -2,6 +2,8 @@
 
 Unofficial [Homey](https://homey.app) app for **Goodnature A24** self-resetting traps.
 
+Repo: https://github.com/thotorp/homey-goodnature
+
 It signs in with your Goodnature account and creates a device per trap that shows:
 
 | Capability | Meaning |
