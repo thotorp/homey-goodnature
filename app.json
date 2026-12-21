@@ -1,0 +1,261 @@
+{
+  "id": "com.thomastorp.goodnature",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": {
+    "en": "Goodnature",
+    "no": "Goodnature"
+  },
+  "description": {
+    "en": "Monitor your Goodnature A24 self-resetting traps: kills, CO₂ and lure status.",
+    "no": "Overvåk Goodnature A24 selvnullstillende feller: drepte, CO₂ og åte."
+  },
+  "category": ["security"],
+  "brandColor": "#78BE20",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "author": {
+    "name": "Thomas Torp",
+    "email": "thomas_t93@hotmail.com"
+  },
+  "homepage": "https://github.com/torp93/homey-goodnature",
+  "source": "https://github.com/torp93/homey-goodnature",
+  "bugs": {
+    "url": "https://github.com/torp93/homey-goodnature/issues"
+  },
+  "capabilities": {
+    "kills": {
+      "type": "number",
+      "title": { "en": "Kills", "no": "Drepte" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "icon": "/assets/kills.svg"
+    },
+    "co2_strikes_left": {
+      "type": "number",
+      "title": { "en": "CO₂ left", "no": "CO₂ igjen" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "units": { "en": "strikes", "no": "slag" },
+      "icon": "/assets/co2.svg"
+    },
+    "lure_days_left": {
+      "type": "number",
+      "title": { "en": "Lure left", "no": "Åte igjen" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "units": { "en": "days", "no": "dager" },
+      "icon": "/assets/lure.svg"
+    },
+    "lure_level": {
+      "type": "number",
+      "title": { "en": "Lure level", "no": "Åtenivå" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "units": { "en": "%", "no": "%" }
+    },
+    "trap_active": {
+      "type": "boolean",
+      "title": { "en": "Active", "no": "Aktiv" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "alarm_co2_low": {
+      "type": "boolean",
+      "title": { "en": "CO₂ low", "no": "CO₂ lav" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "alarm_lure_low": {
+      "type": "boolean",
+      "title": { "en": "Lure low", "no": "Åte lav" },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "insights": true
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "kill_recorded",
+        "title": { "en": "A mouse was caught", "no": "En mus ble fanget" },
+        "hint": { "en": "Triggers when the kill count increases.", "no": "Utløses når antall drepte øker." },
+        "args": [
+          { "name": "device", "type": "device", "filter": "driver_id=trap" }
+        ],
+        "tokens": [
+          { "name": "kills", "type": "number", "title": { "en": "Total kills", "no": "Totalt drepte" } }
+        ]
+      },
+      {
+        "id": "co2_low",
+        "title": { "en": "CO₂ is running low", "no": "CO₂ er snart tom" },
+        "args": [
+          { "name": "device", "type": "device", "filter": "driver_id=trap" }
+        ]
+      },
+      {
+        "id": "lure_low",
+        "title": { "en": "Lure is running low", "no": "Åte er snart tom" },
+        "args": [
+          { "name": "device", "type": "device", "filter": "driver_id=trap" }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "co2_below",
+        "title": { "en": "CO₂ left !{{is|is not}} below", "no": "CO₂ igjen !{{er|er ikke}} under" },
+        "titleFormatted": { "en": "CO₂ left !{{is|is not}} below [[value]]", "no": "CO₂ igjen !{{er|er ikke}} under [[value]]" },
+        "args": [
+          { "name": "device", "type": "device", "filter": "driver_id=trap" },
+          { "name": "value", "type": "number", "min": 0, "max": 200, "step": 1 }
+        ]
+      },
+      {
+        "id": "lure_days_below",
+        "title": { "en": "Lure days left !{{is|is not}} below", "no": "Åte-dager igjen !{{er|er ikke}} under" },
+        "titleFormatted": { "en": "Lure days left !{{is|is not}} below [[value]]", "no": "Åte-dager igjen !{{er|er ikke}} under [[value]]" },
+        "args": [
+          { "name": "device", "type": "device", "filter": "driver_id=trap" },
+          { "name": "value", "type": "number", "min": 0, "max": 365, "step": 1 }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "trap",
+      "name": { "en": "Goodnature Trap", "no": "Goodnature-felle" },
+      "class": "sensor",
+      "capabilities": [
+        "kills",
+        "co2_strikes_left",
+        "lure_days_left",
+        "lure_level",
+        "trap_active",
+        "alarm_co2_low",
+        "alarm_lure_low"
+      ],
+      "platforms": ["local"],
+      "connectivity": ["cloud"],
+      "images": {
+        "small": "/drivers/trap/assets/images/small.png",
+        "large": "/drivers/trap/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "usernameLabel": { "en": "Email", "no": "E-post" },
+            "passwordLabel": { "en": "Password", "no": "Passord" }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": { "next": "add_devices" }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": { "en": "Trap model", "no": "Fellemodell" },
+          "children": [
+            {
+              "id": "co2_capacity",
+              "type": "number",
+              "label": { "en": "CO₂ capacity (strikes per canister)", "no": "CO₂-kapasitet (slag per patron)" },
+              "value": 24,
+              "min": 1,
+              "max": 500
+            },
+            {
+              "id": "lure_days",
+              "type": "number",
+              "label": { "en": "Lure lifespan (days)", "no": "Åte-levetid (dager)" },
+              "value": 180,
+              "min": 1,
+              "max": 1000
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Warnings", "no": "Varsler" },
+          "children": [
+            {
+              "id": "co2_warn",
+              "type": "number",
+              "label": { "en": "Warn when CO₂ strikes left is at or below", "no": "Varsle når CO₂-slag igjen er lik eller under" },
+              "value": 5,
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "lure_warn_days",
+              "type": "number",
+              "label": { "en": "Warn when lure days left is at or below", "no": "Varsle når åte-dager igjen er lik eller under" },
+              "value": 14,
+              "min": 0,
+              "max": 365
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Polling", "no": "Henting" },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": { "en": "Poll interval (minutes)", "no": "Hentintervall (minutter)" },
+              "value": 60,
+              "min": 15,
+              "max": 1440
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Information", "no": "Informasjon" },
+          "children": [
+            { "id": "serial", "type": "label", "label": { "en": "Serial number", "no": "Serienummer" }, "value": "" },
+            { "id": "model", "type": "label", "label": { "en": "Model", "no": "Modell" }, "value": "" },
+            { "id": "firmware", "type": "label", "label": { "en": "Firmware", "no": "Fastvare" }, "value": "" },
+            { "id": "last_synced", "type": "label", "label": { "en": "Last synced", "no": "Sist synket" }, "value": "" }
+          ]
+        }
+      ]
+    }
+  ]
+}

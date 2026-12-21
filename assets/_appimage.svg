@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <rect width="1000" height="700" fill="#78BE20"/>
+  <svg x="320" y="60" width="360" height="360" viewBox="0 0 512 512">
+    <g fill="#ffffff" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M152 334 C78 356 56 288 104 262" fill="none" stroke-width="22"/>
+      <ellipse cx="272" cy="310" rx="140" ry="92" stroke="none"/>
+      <circle cx="370" cy="276" r="80" stroke="none"/>
+      <circle cx="372" cy="190" r="56" stroke="none"/>
+      <circle cx="448" cy="292" r="24" stroke="none"/>
+    </g>
+    <circle cx="372" cy="190" r="28" fill="#5a9e1b"/>
+    <circle cx="398" cy="262" r="12" fill="#5a9e1b"/>
+  </svg>
+  <text x="500" y="540" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="bold" fill="#ffffff" text-anchor="middle">Goodnature</text>
+  <text x="500" y="606" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#ffffff" text-anchor="middle" opacity="0.92">A24 trap monitor</text>
+</svg>
