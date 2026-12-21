@@ -2,5 +2,8 @@
   "1.0.0": {
     "en": "First release. Shows kills, CO₂ remaining and lure status for your Goodnature A24 traps, with Insights history and flow cards.",
     "no": "Første versjon. Viser drepte, CO₂ igjen og åte-status for Goodnature A24-fellene dine, med Insights-historikk og flow-kort."
+  },
+  "1.0.1": {
+    "en": "First release. Monitor your Goodnature A24 traps on Homey — kills, CO₂ strikes remaining and lure status, with Insights history and flow cards."
   }
 }
