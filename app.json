@@ -23,10 +23,10 @@
     "name": "Thomas Torp",
     "email": "thomas_t93@hotmail.com"
   },
-  "homepage": "https://github.com/torp93/homey-goodnature",
-  "source": "https://github.com/torp93/homey-goodnature",
+  "homepage": "https://github.com/thotorp/homey-goodnature",
+  "source": "https://github.com/thotorp/homey-goodnature",
   "bugs": {
-    "url": "https://github.com/torp93/homey-goodnature/issues"
+    "url": "https://github.com/thotorp/homey-goodnature/issues"
   },
   "capabilities": {
     "kills": {
