@@ -13,5 +13,9 @@
   "1.0.3": {
     "en": "More Flow cards (CO₂/lure changed, trap stopped/resumed reporting, is-reporting, total kills above, refresh now), clearer rodent wording, and a crisp vector logo.",
     "no": "Flere flow-kort (CO₂/åte byttet, fella sluttet/gjenopptok rapportering, rapporterer, totalt drepte over, oppdater nå), tydeligere gnager-tekst, og skarp vektorlogo."
+  },
+  "1.0.4": {
+    "en": "Fixed the app icon so the logo renders correctly on Homey.",
+    "no": "Rettet app-ikonet slik at logoen vises riktig på Homey."
   }
 }
