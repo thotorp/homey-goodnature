@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Esta armadilha já não está na sua conta Goodnature"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Com que frequência a Homey obtém dados da cloud da Goodnature.",
+    "intervalLabel": "Intervalo de atualização da cloud (minutos)",
+    "intervalHelp": "Mínimo 15 minutos. Nota: os dados estão apenas tão atualizados como a última sincronização da armadilha por Bluetooth com o telemóvel.",
+    "save": "Guardar",
+    "saved": "Guardado"
   }
 }

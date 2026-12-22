@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Denne fella finnes ikke lenger på Goodnature-kontoen din"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Hvor ofte Homey henter data fra Goodnature-skyen.",
+    "intervalLabel": "Cloud-oppdateringsintervall (minutter)",
+    "intervalHelp": "Minimum 15 minutter. Merk: dataene er bare så ferske som siste gang telefonen synket fella over Bluetooth.",
+    "save": "Lagre",
+    "saved": "Lagret"
   }
 }

@@ -41,5 +41,9 @@
   "1.0.10": {
     "en": "Fixed the 'last synced' time to show in your Homey's timezone.",
     "no": "Rettet «sist synkronisert»-tiden til å vises i Homeyens tidssone."
+  },
+  "1.0.11": {
+    "en": "The cloud update interval is now set in the app's settings (one global setting).",
+    "no": "Cloud-oppdateringsintervallet settes nå i appens innstillinger (én global innstilling)."
   }
 }

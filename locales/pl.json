@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Tej pułapki nie ma już na Twoim koncie Goodnature"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Jak często Homey pobiera dane z chmury Goodnature.",
+    "intervalLabel": "Interwał aktualizacji z chmury (minuty)",
+    "intervalHelp": "Minimum 15 minut. Uwaga: dane są aktualne tylko na moment ostatniej synchronizacji pułapki z telefonem przez Bluetooth.",
+    "save": "Zapisz",
+    "saved": "Zapisano"
   }
 }

@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Denne fælde findes ikke længere på din Goodnature-konto"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Hvor ofte Homey henter data fra Goodnature-skyen.",
+    "intervalLabel": "Cloud-opdateringsinterval (minutter)",
+    "intervalHelp": "Mindst 15 minutter. Bemærk: data er kun så friske som sidste gang telefonen synkroniserede fælden via Bluetooth.",
+    "save": "Gem",
+    "saved": "Gemt"
   }
 }

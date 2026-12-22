@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Questa trappola non è più nel tuo account Goodnature"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Con quale frequenza Homey recupera i dati dal cloud Goodnature.",
+    "intervalLabel": "Intervallo di aggiornamento dal cloud (minuti)",
+    "intervalHelp": "Minimo 15 minuti. Nota: i dati sono aggiornati solo all’ultima sincronizzazione della trappola via Bluetooth dal telefono.",
+    "save": "Salva",
+    "saved": "Salvato"
   }
 }

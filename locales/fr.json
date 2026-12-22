@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Ce piège ne figure plus dans votre compte Goodnature"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "À quelle fréquence Homey récupère les données du cloud Goodnature.",
+    "intervalLabel": "Intervalle de mise à jour du cloud (minutes)",
+    "intervalHelp": "Minimum 15 minutes. Remarque : les données datent de la dernière synchronisation du piège par votre téléphone via Bluetooth.",
+    "save": "Enregistrer",
+    "saved": "Enregistré"
   }
 }

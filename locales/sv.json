@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Den här fällan finns inte längre i ditt Goodnature-konto"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Hur ofta Homey hämtar data från Goodnature-molnet.",
+    "intervalLabel": "Molnuppdateringsintervall (minuter)",
+    "intervalHelp": "Minst 15 minuter. Obs: data är bara så färska som senaste gången telefonen synkade fällan via Bluetooth.",
+    "save": "Spara",
+    "saved": "Sparat"
   }
 }

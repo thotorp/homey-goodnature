@@ -12,12 +12,17 @@ class TrapDevice extends Homey.Device {
 
     await this._poll().catch((e) => this.error('Initial poll failed', e));
     this._schedule();
+
+    // Reschedule when the app-level cloud update interval changes.
+    this._onAppSettings = (key) => { if (key === 'poll_interval') this._schedule(); };
+    this.homey.settings.on('set', this._onAppSettings);
+
     this.log(`${this.getName()} ready`);
   }
 
   _schedule() {
     if (this._timer) this.homey.clearInterval(this._timer);
-    const minutes = Math.max(15, Number(this.getSetting('poll_interval')) || 60);
+    const minutes = Math.min(1440, Math.max(15, Number(this.homey.settings.get('poll_interval')) || 60));
     this._timer = this.homey.setInterval(() => this._poll().catch((e) => this.error('Poll failed', e)), minutes * 60 * 1000);
   }
 
@@ -148,8 +153,7 @@ class TrapDevice extends Homey.Device {
     await this.setCapabilityValue(capability, value).catch((e) => this.error(`Could not set ${capability}`, e));
   }
 
-  async onSettings({ changedKeys }) {
-    if (changedKeys.includes('poll_interval')) this._schedule();
+  async onSettings() {
     // Recompute with the new settings shortly after they are saved.
     this.homey.setTimeout(() => this._poll().catch((e) => this.error('Poll after settings failed', e)), 1500);
   }
@@ -166,6 +170,7 @@ class TrapDevice extends Homey.Device {
 
   async onUninit() {
     if (this._timer) this.homey.clearInterval(this._timer);
+    if (this._onAppSettings) this.homey.settings.removeListener('set', this._onAppSettings);
   }
 
 }

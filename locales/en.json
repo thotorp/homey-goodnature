@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "This trap is no longer in your Goodnature account"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "How often Homey fetches data from the Goodnature cloud.",
+    "intervalLabel": "Cloud update interval (minutes)",
+    "intervalHelp": "Minimum 15 minutes. Note: data is only as fresh as the last time your phone synced the trap over Bluetooth.",
+    "save": "Save",
+    "saved": "Saved"
   }
 }

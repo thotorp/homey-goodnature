@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.goodnature",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -967,28 +967,6 @@
             "pt": "Consulta"
           },
           "children": [
-            {
-              "id": "poll_interval",
-              "type": "number",
-              "label": {
-                "en": "Poll interval (minutes)",
-                "no": "Hentintervall (minutter)",
-                "nl": "Ophaalinterval (minuten)",
-                "de": "Abrufintervall (Minuten)",
-                "fr": "Intervalle d'interrogation (minutes)",
-                "it": "Intervallo di interrogazione (minuti)",
-                "sv": "Hämtningsintervall (minuter)",
-                "es": "Intervalo de sondeo (minutos)",
-                "da": "Hentningsinterval (minutter)",
-                "ru": "Интервал опроса (минуты)",
-                "pl": "Interwał odpytywania (minuty)",
-                "ko": "폴링 간격 (분)",
-                "pt": "Intervalo de consulta (minutos)"
-              },
-              "value": 60,
-              "min": 15,
-              "max": 1440
-            },
             {
               "id": "stale_hours",
               "type": "number",

@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Diese Falle ist nicht mehr in deinem Goodnature-Konto"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Wie oft Homey Daten aus der Goodnature-Cloud abruft.",
+    "intervalLabel": "Cloud-Aktualisierungsintervall (Minuten)",
+    "intervalHelp": "Mindestens 15 Minuten. Hinweis: Die Daten sind nur so aktuell wie die letzte Bluetooth-Synchronisierung der Falle mit deinem Telefon.",
+    "save": "Speichern",
+    "saved": "Gespeichert"
   }
 }

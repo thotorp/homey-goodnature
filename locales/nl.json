@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "Deze val staat niet meer in je Goodnature-account"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Hoe vaak Homey gegevens ophaalt uit de Goodnature-cloud.",
+    "intervalLabel": "Cloud-updateinterval (minuten)",
+    "intervalHelp": "Minimaal 15 minuten. Let op: gegevens zijn alleen zo actueel als de laatste keer dat je telefoon de val via Bluetooth synchroniseerde.",
+    "save": "Opslaan",
+    "saved": "Opgeslagen"
   }
 }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+  <h1 class="homey-title" data-i18n="settings.title">Goodnature</h1>
+  <p class="homey-subtitle" data-i18n="settings.subtitle">How often Homey fetches data from the Goodnature cloud.</p>
+
+  <fieldset class="homey-form-fieldset">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="interval" data-i18n="settings.intervalLabel">Cloud update interval (minutes)</label>
+      <input class="homey-form-input" id="interval" type="number" min="15" max="1440" step="1" />
+      <p class="homey-form-help" data-i18n="settings.intervalHelp">Minimum 15 minutes. Note: data is only as fresh as the last time your phone synced the trap over Bluetooth.</p>
+    </div>
+  </fieldset>
+
+  <button class="homey-button-primary-full" id="save" data-i18n="settings.save">Save</button>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const input = document.getElementById('interval');
+      const save = document.getElementById('save');
+
+      Homey.get('poll_interval', function (err, value) {
+        input.value = (value === null || value === undefined) ? 60 : value;
+        Homey.ready();
+      });
+
+      save.addEventListener('click', function () {
+        let v = parseInt(input.value, 10);
+        if (isNaN(v)) v = 60;
+        v = Math.min(1440, Math.max(15, v));
+        input.value = v;
+        Homey.set('poll_interval', v, function (err) {
+          if (err) return Homey.alert(err, 'error');
+          Homey.alert(Homey.__('settings.saved') || 'Saved', 'info');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

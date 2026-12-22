@@ -1,5 +1,13 @@
 {
   "error": {
     "gone": "이 덫은 더 이상 Goodnature 계정에 없습니다"
+  },
+  "settings": {
+    "title": "Goodnature",
+    "subtitle": "Homey가 Goodnature 클라우드에서 데이터를 가져오는 빈도입니다.",
+    "intervalLabel": "클라우드 업데이트 간격 (분)",
+    "intervalHelp": "최소 15분. 참고: 데이터는 휴대폰이 블루투스로 덫을 마지막으로 동기화한 시점까지만 최신입니다.",
+    "save": "저장",
+    "saved": "저장됨"
   }
 }

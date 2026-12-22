@@ -80,11 +80,32 @@ walk(app);
 fs.writeFileSync(appPath, JSON.stringify(app, null, 2) + '\n');
 console.log('app.json translated. Untranslated strings:', misses.size ? [...misses] : 'none');
 
-// locale files for runtime strings (this.homey.__())
+// locale files for runtime strings (this.homey.__()) and the settings page (data-i18n)
 const goneKey = 'This trap is no longer in your Goodnature account';
 const gone = { en: goneKey, no: 'Denne fella finnes ikke lenger på Goodnature-kontoen din' };
 for (const l of LANGS) gone[l] = T[goneKey][l];
-for (const [l, text] of Object.entries(gone)) {
-  fs.writeFileSync(path.join(root, 'locales', `${l}.json`), JSON.stringify({ error: { gone: text } }, null, 2) + '\n');
+
+const SETTINGS = {
+  subtitle: { en: 'How often Homey fetches data from the Goodnature cloud.', no: 'Hvor ofte Homey henter data fra Goodnature-skyen.', nl: 'Hoe vaak Homey gegevens ophaalt uit de Goodnature-cloud.', de: 'Wie oft Homey Daten aus der Goodnature-Cloud abruft.', fr: 'À quelle fréquence Homey récupère les données du cloud Goodnature.', it: 'Con quale frequenza Homey recupera i dati dal cloud Goodnature.', sv: 'Hur ofta Homey hämtar data från Goodnature-molnet.', es: 'Con qué frecuencia Homey obtiene datos de la nube de Goodnature.', da: 'Hvor ofte Homey henter data fra Goodnature-skyen.', ru: 'Как часто Homey получает данные из облака Goodnature.', pl: 'Jak często Homey pobiera dane z chmury Goodnature.', ko: 'Homey가 Goodnature 클라우드에서 데이터를 가져오는 빈도입니다.', pt: 'Com que frequência a Homey obtém dados da cloud da Goodnature.' },
+  intervalLabel: { en: 'Cloud update interval (minutes)', no: 'Cloud-oppdateringsintervall (minutter)', nl: 'Cloud-updateinterval (minuten)', de: 'Cloud-Aktualisierungsintervall (Minuten)', fr: 'Intervalle de mise à jour du cloud (minutes)', it: 'Intervallo di aggiornamento dal cloud (minuti)', sv: 'Molnuppdateringsintervall (minuter)', es: 'Intervalo de actualización desde la nube (minutos)', da: 'Cloud-opdateringsinterval (minutter)', ru: 'Интервал обновления из облака (минуты)', pl: 'Interwał aktualizacji z chmury (minuty)', ko: '클라우드 업데이트 간격 (분)', pt: 'Intervalo de atualização da cloud (minutos)' },
+  intervalHelp: { en: 'Minimum 15 minutes. Note: data is only as fresh as the last time your phone synced the trap over Bluetooth.', no: 'Minimum 15 minutter. Merk: dataene er bare så ferske som siste gang telefonen synket fella over Bluetooth.', nl: 'Minimaal 15 minuten. Let op: gegevens zijn alleen zo actueel als de laatste keer dat je telefoon de val via Bluetooth synchroniseerde.', de: 'Mindestens 15 Minuten. Hinweis: Die Daten sind nur so aktuell wie die letzte Bluetooth-Synchronisierung der Falle mit deinem Telefon.', fr: 'Minimum 15 minutes. Remarque : les données datent de la dernière synchronisation du piège par votre téléphone via Bluetooth.', it: 'Minimo 15 minuti. Nota: i dati sono aggiornati solo all’ultima sincronizzazione della trappola via Bluetooth dal telefono.', sv: 'Minst 15 minuter. Obs: data är bara så färska som senaste gången telefonen synkade fällan via Bluetooth.', es: 'Mínimo 15 minutos. Nota: los datos están tan actualizados como la última sincronización de la trampa por Bluetooth con tu teléfono.', da: 'Mindst 15 minutter. Bemærk: data er kun så friske som sidste gang telefonen synkroniserede fælden via Bluetooth.', ru: 'Минимум 15 минут. Примечание: данные актуальны лишь на момент последней синхронизации ловушки с телефоном по Bluetooth.', pl: 'Minimum 15 minut. Uwaga: dane są aktualne tylko na moment ostatniej synchronizacji pułapki z telefonem przez Bluetooth.', ko: '최소 15분. 참고: 데이터는 휴대폰이 블루투스로 덫을 마지막으로 동기화한 시점까지만 최신입니다.', pt: 'Mínimo 15 minutos. Nota: os dados estão apenas tão atualizados como a última sincronização da armadilha por Bluetooth com o telemóvel.' },
+  save: { en: 'Save', no: 'Lagre', nl: 'Opslaan', de: 'Speichern', fr: 'Enregistrer', it: 'Salva', sv: 'Spara', es: 'Guardar', da: 'Gem', ru: 'Сохранить', pl: 'Zapisz', ko: '저장', pt: 'Guardar' },
+  saved: { en: 'Saved', no: 'Lagret', nl: 'Opgeslagen', de: 'Gespeichert', fr: 'Enregistré', it: 'Salvato', sv: 'Sparat', es: 'Guardado', da: 'Gemt', ru: 'Сохранено', pl: 'Zapisano', ko: '저장됨', pt: 'Guardado' },
+};
+
+for (const l of ['en', 'no', ...LANGS]) {
+  const pick = (m) => m[l] || m.en;
+  const obj = {
+    error: { gone: gone[l] || gone.en },
+    settings: {
+      title: 'Goodnature',
+      subtitle: pick(SETTINGS.subtitle),
+      intervalLabel: pick(SETTINGS.intervalLabel),
+      intervalHelp: pick(SETTINGS.intervalHelp),
+      save: pick(SETTINGS.save),
+      saved: pick(SETTINGS.saved),
+    },
+  };
+  fs.writeFileSync(path.join(root, 'locales', `${l}.json`), JSON.stringify(obj, null, 2) + '\n');
 }
-console.log('locale files written:', Object.keys(gone).join(', '));
+console.log('locale files written with settings strings');
