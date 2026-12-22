@@ -5,5 +5,9 @@
   },
   "1.0.1": {
     "en": "First release. Monitor your Goodnature A24 traps on Homey — kills, CO₂ strikes remaining and lure status, with Insights history and flow cards."
+  },
+  "1.0.2": {
+    "en": "Logo, product images, icons for all values, translations for all Homey languages, and a donate button.",
+    "no": "Logo, produktbilder, ikoner for alle verdier, oversettelser til alle Homey-språk, og en donasjonsknapp."
   }
 }
