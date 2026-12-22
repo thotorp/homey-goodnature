@@ -17,5 +17,9 @@
   "1.0.4": {
     "en": "Fixed the app icon so the logo renders correctly on Homey.",
     "no": "Rettet app-ikonet slik at logoen vises riktig på Homey."
+  },
+  "1.0.5": {
+    "en": "Documented that a Goodnature Smart Cap is required on the A24 for the app to work.",
+    "no": "Dokumentert at en Goodnature Smart Cap kreves på A24 for at appen skal fungere."
   }
 }
