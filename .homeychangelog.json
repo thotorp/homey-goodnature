@@ -37,5 +37,9 @@
   "1.0.9": {
     "en": "Added a Repair option to re-enter your Goodnature login without removing the device (keeps your flows).",
     "no": "La til Reparer-valg for å logge inn på nytt uten å fjerne enheten (beholder flowene dine)."
+  },
+  "1.0.10": {
+    "en": "Fixed the 'last synced' time to show in your Homey's timezone.",
+    "no": "Rettet «sist synkronisert»-tiden til å vises i Homeyens tidssone."
   }
 }

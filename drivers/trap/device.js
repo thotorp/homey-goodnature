@@ -83,11 +83,12 @@ class TrapDevice extends Homey.Device {
     await this._set('alarm_co2_low', co2LowNow);
     await this._set('alarm_lure_low', lureLowNow);
 
+    const tz = this.homey.clock.getTimezone();
     await this.setSettings({
       serial: String(trap.serial || ''),
       model: String(trap.type || ''),
       firmware: String(trap.firmwareVersion || ''),
-      last_synced: a.lastSynced ? new Date(a.lastSynced).toLocaleString('nb-NO') : '',
+      last_synced: a.lastSynced ? new Date(a.lastSynced).toLocaleString('nb-NO', { timeZone: tz }) : '',
     }).catch(() => {});
 
     this._fireTriggers(a, {
