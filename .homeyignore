@@ -6,6 +6,7 @@ translate-app.js
 patch-app.js
 trace-logo.js
 trace2.js
+compose-device.js
 art
 assets/_appimage.svg
 drivers/trap/assets/_deviceimage.svg

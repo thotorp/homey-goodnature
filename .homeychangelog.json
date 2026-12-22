@@ -21,5 +21,9 @@
   "1.0.5": {
     "en": "Documented that a Goodnature Smart Cap is required on the A24 for the app to work.",
     "no": "Dokumentert at en Goodnature Smart Cap kreves på A24 for at appen skal fungere."
+  },
+  "1.0.6": {
+    "en": "The supported-device image now shows the Goodnature Smart Cap.",
+    "no": "Bildet for støttet enhet viser nå Goodnature Smart Cap."
   }
 }
