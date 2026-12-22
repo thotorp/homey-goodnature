@@ -56,7 +56,7 @@ const T = {
   "This trap is no longer in your Goodnature account": { nl: "Deze val staat niet meer in je Goodnature-account", de: "Diese Falle ist nicht mehr in deinem Goodnature-Konto", fr: "Ce piège ne figure plus dans votre compte Goodnature", it: "Questa trappola non è più nel tuo account Goodnature", sv: "Den här fällan finns inte längre i ditt Goodnature-konto", es: "Esta trampa ya no está en tu cuenta de Goodnature", da: "Denne fælde findes ikke længere på din Goodnature-konto", ru: "Этой ловушки больше нет в вашем аккаунте Goodnature", pl: "Tej pułapki nie ma już na Twoim koncie Goodnature", ko: "이 덫은 더 이상 Goodnature 계정에 없습니다", pt: "Esta armadilha já não está na sua conta Goodnature" }
 };
 
-const KEEP = new Set(['Goodnature', '%']); // proper noun / symbol: same in every language
+const KEEP = new Set(['Goodnature', 'Goodnature Smart Cap', '%']); // proper noun / symbol: same in every language
 
 const misses = new Set();
 function walk(node) {

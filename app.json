@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.goodnature",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -734,19 +734,19 @@
     {
       "id": "trap",
       "name": {
-        "en": "Goodnature Trap",
-        "no": "Goodnature-felle",
-        "nl": "Goodnature-val",
-        "de": "Goodnature-Falle",
-        "fr": "Piège Goodnature",
-        "it": "Trappola Goodnature",
-        "sv": "Goodnature-fälla",
-        "es": "Trampa Goodnature",
-        "da": "Goodnature-fælde",
-        "ru": "Ловушка Goodnature",
-        "pl": "Pułapka Goodnature",
-        "ko": "Goodnature 덫",
-        "pt": "Armadilha Goodnature"
+        "en": "Goodnature Smart Cap",
+        "no": "Goodnature Smart Cap",
+        "nl": "Goodnature Smart Cap",
+        "de": "Goodnature Smart Cap",
+        "fr": "Goodnature Smart Cap",
+        "it": "Goodnature Smart Cap",
+        "sv": "Goodnature Smart Cap",
+        "es": "Goodnature Smart Cap",
+        "da": "Goodnature Smart Cap",
+        "ru": "Goodnature Smart Cap",
+        "pl": "Goodnature Smart Cap",
+        "ko": "Goodnature Smart Cap",
+        "pt": "Goodnature Smart Cap"
       },
       "class": "sensor",
       "capabilities": [
