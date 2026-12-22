@@ -3,6 +3,8 @@ render-icons.js
 compose-product.js
 update-images.js
 translate-app.js
+patch-app.js
+trace-logo.js
 art
 assets/_appimage.svg
 drivers/trap/assets/_deviceimage.svg

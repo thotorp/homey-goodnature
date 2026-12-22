@@ -47,6 +47,11 @@ class TrapDevice extends Homey.Device {
     return collectTraps(data).find((t) => String(t.id) === this._id) || null;
   }
 
+  // Public so the "Refresh now" Flow action can force an update.
+  async refresh() {
+    return this._poll();
+  }
+
   async _poll() {
     const trap = await this._fetchTrap();
     if (!trap) {
@@ -57,11 +62,13 @@ class TrapDevice extends Homey.Device {
 
     const co2Capacity = Number(this.getSetting('co2_capacity')) || 24;
     const lureDays = Number(this.getSetting('lure_days')) || 180;
-    const a = analyzeTrap(trap, { co2Capacity, lureDays });
+    const staleHours = Number(this.getSetting('stale_hours')) || 48;
+    const a = analyzeTrap(trap, { co2Capacity, lureDays, staleHours });
 
     const prevKills = this.getCapabilityValue('kills');
     const prevCo2Low = this.getCapabilityValue('alarm_co2_low');
     const prevLureLow = this.getCapabilityValue('alarm_lure_low');
+    const prevActive = this.getCapabilityValue('trap_active');
 
     await this._set('kills', a.kills);
     await this._set('co2_strikes_left', a.co2Left);
@@ -83,17 +90,53 @@ class TrapDevice extends Homey.Device {
       last_synced: a.lastSynced ? new Date(a.lastSynced).toLocaleString('nb-NO') : '',
     }).catch(() => {});
 
-    // Fire triggers only on a real transition.
-    if (typeof prevKills === 'number' && a.kills > prevKills) {
+    this._fireTriggers(a, {
+      prevKills, prevCo2Low, prevLureLow, prevActive,
+    });
+  }
+
+  // All triggers fire on a real transition only. `null`/`undefined` previous
+  // values mean "no baseline yet" (first poll or first time the trap had the
+  // event), so they never fire — only a known previous state does.
+  async _fireTriggers(a, prev) {
+    if (typeof prev.prevKills === 'number' && a.kills > prev.prevKills) {
       this.driver.killTrigger.trigger(this, { kills: a.kills }).catch((e) => this.error('kill trigger', e));
     }
-    // `=== false` so the first poll (when the value is still null) only sets a
-    // baseline; the trigger fires on a later known false -> true transition.
-    if (co2LowNow && prevCo2Low === false) {
+
+    const co2LowNow = this.getCapabilityValue('alarm_co2_low') === true;
+    const lureLowNow = this.getCapabilityValue('alarm_lure_low') === true;
+    if (co2LowNow && prev.prevCo2Low === false) {
       this.driver.co2LowTrigger.trigger(this).catch((e) => this.error('co2 trigger', e));
     }
-    if (lureLowNow && prevLureLow === false) {
+    if (lureLowNow && prev.prevLureLow === false) {
       this.driver.lureLowTrigger.trigger(this).catch((e) => this.error('lure trigger', e));
+    }
+
+    // CO2 canister / lure change events: fire when a newer event appears, using
+    // a persisted baseline so a restart does not re-fire old events.
+    if (a.lastGas !== null) {
+      const prevGasAt = this.getStoreValue('lastGasAt');
+      if (typeof prevGasAt === 'number' && a.lastGas > prevGasAt) {
+        this.driver.gasChangedTrigger.trigger(this).catch((e) => this.error('gas trigger', e));
+      }
+      if (prevGasAt !== a.lastGas) await this.setStoreValue('lastGasAt', a.lastGas);
+    }
+    if (a.lastLure !== null) {
+      const prevLureAt = this.getStoreValue('lastLureAt');
+      if (typeof prevLureAt === 'number' && a.lastLure > prevLureAt) {
+        this.driver.lureChangedTrigger.trigger(this).catch((e) => this.error('lure-change trigger', e));
+      }
+      if (prevLureAt !== a.lastLure) await this.setStoreValue('lastLureAt', a.lastLure);
+    }
+
+    // Started / stopped reporting.
+    if (typeof prev.prevActive === 'boolean') {
+      if (a.active && prev.prevActive === false) {
+        this.driver.resumedTrigger.trigger(this).catch((e) => this.error('resumed trigger', e));
+      }
+      if (!a.active && prev.prevActive === true) {
+        this.driver.stoppedTrigger.trigger(this).catch((e) => this.error('stopped trigger', e));
+      }
     }
   }
 
