@@ -10,6 +10,11 @@ class TrapDevice extends Homey.Device {
     this._id = String(this.getData().id);
     this._api = new GoodnatureApi({ token: this.getStoreValue('token') });
 
+    // Added in 1.0.12 — give devices paired before then the new capability.
+    if (!this.hasCapability('measure_temperature')) {
+      await this.addCapability('measure_temperature').catch((e) => this.error('addCapability', e));
+    }
+
     await this._poll().catch((e) => this.error('Initial poll failed', e));
     this._schedule();
 
@@ -80,6 +85,7 @@ class TrapDevice extends Homey.Device {
     await this._set('lure_days_left', a.lureDaysLeft);
     await this._set('lure_level', a.lurePct);
     await this._set('trap_active', a.active);
+    await this._set('measure_temperature', a.lastTemp);
 
     const co2Warn = Number(this.getSetting('co2_warn')) || 0;
     const lureWarnDays = Number(this.getSetting('lure_warn_days')) || 0;
@@ -106,7 +112,13 @@ class TrapDevice extends Homey.Device {
   // event), so they never fire — only a known previous state does.
   async _fireTriggers(a, prev) {
     if (typeof prev.prevKills === 'number' && a.kills > prev.prevKills) {
-      this.driver.killTrigger.trigger(this, { kills: a.kills }).catch((e) => this.error('kill trigger', e));
+      // Only include the temperature token when we actually have a reading.
+      // Passing null for a declared number token can make Homey reject the
+      // trigger, which would silently drop the whole "caught" flow on firmware
+      // that does not record a per-strike temperature.
+      const tokens = { kills: a.kills };
+      if (typeof a.lastTemp === 'number') tokens.temperature = a.lastTemp;
+      this.driver.killTrigger.trigger(this, tokens).catch((e) => this.error('kill trigger', e));
     }
 
     const co2LowNow = this.getCapabilityValue('alarm_co2_low') === true;

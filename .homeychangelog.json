@@ -45,5 +45,9 @@
   "1.0.11": {
     "en": "The cloud update interval is now set in the app's settings (one global setting).",
     "no": "Cloud-oppdateringsintervallet settes nå i appens innstillinger (én global innstilling)."
+  },
+  "1.0.12": {
+    "en": "Added the temperature recorded at the last catch — a temperature value on the device and a temperature token on the 'A rodent was caught' flow card.",
+    "no": "La til temperaturen målt ved siste fangst – en temperaturverdi på enheten og et temperatur-token på flow-kortet «En gnager ble fanget»."
   }
 }
