@@ -29,5 +29,9 @@
   "1.0.7": {
     "en": "Fixed the app and device icons so the logo and icon render correctly, and renamed the device to Goodnature Smart Cap.",
     "no": "Rettet app- og enhetsikon slik at logo og ikon vises riktig, og endret enhetsnavn til Goodnature Smart Cap."
+  },
+  "1.0.8": {
+    "en": "Added a GitHub Sponsors donate option.",
+    "no": "La til GitHub Sponsors som donasjonsvalg."
   }
 }
