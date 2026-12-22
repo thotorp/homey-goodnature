@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.goodnature",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -1112,6 +1112,44 @@
               "value": ""
             }
           ]
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "usernameLabel": {
+              "en": "Email",
+              "no": "E-post",
+              "nl": "E-mail",
+              "de": "E-Mail",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "sv": "E-post",
+              "es": "Correo electrónico",
+              "da": "E-mail",
+              "ru": "Эл. почта",
+              "pl": "E-mail",
+              "ko": "이메일",
+              "pt": "E-mail"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "no": "Passord",
+              "nl": "Wachtwoord",
+              "de": "Passwort",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "sv": "Lösenord",
+              "es": "Contraseña",
+              "da": "Adgangskode",
+              "ru": "Пароль",
+              "pl": "Hasło",
+              "ko": "비밀번호",
+              "pt": "Palavra-passe"
+            }
+          }
         }
       ]
     }

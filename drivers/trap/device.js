@@ -153,6 +153,16 @@ class TrapDevice extends Homey.Device {
     this.homey.setTimeout(() => this._poll().catch((e) => this.error('Poll after settings failed', e)), 1500);
   }
 
+  // Called by the driver's repair flow to store fresh credentials and token.
+  async setCredentials({ email, password, token }) {
+    await this.setStoreValue('email', email);
+    await this.setStoreValue('password', password);
+    await this.setStoreValue('token', token);
+    this._api = new GoodnatureApi({ token });
+    await this.setAvailable().catch(() => {});
+    await this._poll().catch((e) => this.error('Poll after repair failed', e));
+  }
+
   async onUninit() {
     if (this._timer) this.homey.clearInterval(this._timer);
   }

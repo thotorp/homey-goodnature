@@ -59,6 +59,16 @@ class TrapDriver extends Homey.Driver {
     });
   }
 
+  // Repair: re-authenticate an existing device without re-pairing (keeps flows).
+  async onRepair(session, device) {
+    session.setHandler('login', async ({ username, password }) => {
+      const api = new GoodnatureApi();
+      await api.login(username, password); // throws on wrong credentials
+      await device.setCredentials({ email: username, password, token: api.token });
+      return true;
+    });
+  }
+
 }
 
 module.exports = TrapDriver;
