@@ -1,17 +1,37 @@
 # Goodnature for Homey
 
-Unofficial [Homey](https://homey.app) app for **Goodnature A24** self-resetting
-traps: kills, CO₂ and lure status.
+<p align="center">
+  <img src="docs/images/overview.png" alt="Goodnature for Homey: the trap syncs through the phone app to the Goodnature cloud, which Homey reads" width="100%">
+</p>
 
-> **Requires a Goodnature Smart Cap.** The Smart Cap (the connected counter,
-> previously sold as *Chirp*) counts strikes and syncs them over Bluetooth to the
-> Goodnature phone app. A plain A24 has no electronics, so without it there is
-> nothing for Homey to read.
+<p>
+  <a href="https://homey.app/a/com.thomastorp.goodnature/test/"><img src="docs/images/badge-homey.svg" alt="Homey: test version"></a>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthotorp%2Fhomey-goodnature%2Fmain%2Fapp.json&query=%24.version&label=version&color=2ea44f" alt="App version">
+  <img src="https://img.shields.io/badge/Homey%20Pro-%E2%89%A5%205.0.0-475569" alt="Requires Homey Pro 5.0.0 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+</p>
 
-## Install
+**[Installation](#installation)** · **[Screenshots](#screenshots)** · **[What it shows](#what-it-shows)** · **[Flow cards](#flow-cards)** · **[How it works](#how-it-works)** · **[Development](#development)**
 
-Test version in the Homey App Store:
-<https://homey.app/a/com.thomastorp.goodnature/test/>
+**Goodnature for Homey** shows kills, CO₂ and lure status from your Goodnature A24
+self-resetting traps, and tells you when one of them needs attention.
+
+> [!IMPORTANT]
+> You need a **Goodnature Smart Cap** on the trap. The Smart Cap (the connected counter,
+> previously sold as *Chirp*) counts strikes and syncs them over Bluetooth to the Goodnature
+> phone app. A plain A24 has no electronics, so without it there is nothing for Homey to read.
+
+## Highlights
+
+- **Kills.** The total for every trap, with history in Insights.
+- **CO₂ and lure.** What is left, with warnings at the thresholds you set.
+- **Quiet traps.** A Flow can tell you when a trap stops reporting.
+- **One device per trap.** Created when you sign in with your Goodnature account.
+
+## Installation
+
+1. Install the [test version from the Homey App Store](https://homey.app/a/com.thomastorp.goodnature/test/).
+2. Add the device in Homey and sign in with your Goodnature account.
 
 ## Screenshots
 
@@ -20,8 +40,6 @@ Test version in the Homey App Store:
 </p>
 
 ## What it shows
-
-The app signs in with your Goodnature account and creates one device per trap:
 
 | Capability | Meaning |
 | --- | --- |
@@ -71,7 +89,15 @@ homey app install
 `sharp`, and some of them source artwork that is not in the repository. None of
 it is needed to run the app.
 
+Version history is in [.homeychangelog.json](.homeychangelog.json).
+
+## Disclaimer
+
+This is a community project. It is not made by, affiliated with or endorsed by Goodnature.
+Product names and logos belong to their owners and are used only to show what the app
+works with. The Homey logo is a trademark of Athom B.V.
+The app is reverse-engineered from the Android app.
+
 ## License
 
-MIT, see [LICENSE](LICENSE). A community project, reverse-engineered from the
-Android app and not affiliated with Goodnature.
+MIT, see [LICENSE](LICENSE).
