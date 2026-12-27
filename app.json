@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.goodnature",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -276,6 +276,28 @@
       "setable": false,
       "insights": true,
       "icon": "/assets/warning.svg"
+    },
+    "last_synced": {
+      "type": "string",
+      "title": {
+        "en": "Last synced",
+        "no": "Sist synkronisert",
+        "nl": "Laatst gesynchroniseerd",
+        "de": "Zuletzt synchronisiert",
+        "fr": "Dernière synchronisation",
+        "it": "Ultima sincronizzazione",
+        "sv": "Senast synkroniserad",
+        "es": "Última sincronización",
+        "da": "Senest synkroniseret",
+        "ru": "Последняя синхронизация",
+        "pl": "Ostatnia synchronizacja",
+        "ko": "마지막 동기화",
+        "pt": "Última sincronização"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/last_synced.svg"
     }
   },
   "flow": {
@@ -778,6 +800,7 @@
         "lure_level",
         "trap_active",
         "measure_temperature",
+        "last_synced",
         "alarm_co2_low",
         "alarm_lure_low"
       ],
@@ -1105,26 +1128,6 @@
                 "pl": "Firmware",
                 "ko": "펌웨어",
                 "pt": "Firmware"
-              },
-              "value": ""
-            },
-            {
-              "id": "last_synced",
-              "type": "label",
-              "label": {
-                "en": "Last synced",
-                "no": "Sist synket",
-                "nl": "Laatst gesynchroniseerd",
-                "de": "Zuletzt synchronisiert",
-                "fr": "Dernière synchronisation",
-                "it": "Ultima sincronizzazione",
-                "sv": "Senast synkroniserad",
-                "es": "Última sincronización",
-                "da": "Senest synkroniseret",
-                "ru": "Последняя синхронизация",
-                "pl": "Ostatnia synchronizacja",
-                "ko": "마지막 동기화",
-                "pt": "Última sincronização"
               },
               "value": ""
             }

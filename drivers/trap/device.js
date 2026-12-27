@@ -10,9 +10,11 @@ class TrapDevice extends Homey.Device {
     this._id = String(this.getData().id);
     this._api = new GoodnatureApi({ token: this.getStoreValue('token') });
 
-    // Added in 1.0.12 — give devices paired before then the new capability.
-    if (!this.hasCapability('measure_temperature')) {
-      await this.addCapability('measure_temperature').catch((e) => this.error('addCapability', e));
+    // Give devices paired before a capability was added the new capability.
+    for (const cap of ['measure_temperature', 'last_synced']) {
+      if (!this.hasCapability(cap)) {
+        await this.addCapability(cap).catch((e) => this.error(`addCapability ${cap}`, e));
+      }
     }
 
     await this._poll().catch((e) => this.error('Initial poll failed', e));
@@ -95,11 +97,12 @@ class TrapDevice extends Homey.Device {
     await this._set('alarm_lure_low', lureLowNow);
 
     const tz = this.homey.clock.getTimezone();
+    const syncedText = a.lastSynced ? new Date(a.lastSynced).toLocaleString('nb-NO', { timeZone: tz }) : '';
+    await this._set('last_synced', syncedText);
     await this.setSettings({
       serial: String(trap.serial || ''),
       model: String(trap.type || ''),
       firmware: String(trap.firmwareVersion || ''),
-      last_synced: a.lastSynced ? new Date(a.lastSynced).toLocaleString('nb-NO', { timeZone: tz }) : '',
     }).catch(() => {});
 
     this._fireTriggers(a, {

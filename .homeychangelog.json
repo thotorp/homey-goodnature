@@ -49,5 +49,9 @@
   "1.0.12": {
     "en": "Added the temperature recorded at the last catch — a temperature value on the device and a temperature token on the 'A rodent was caught' flow card.",
     "no": "La til temperaturen målt ved siste fangst – en temperaturverdi på enheten og et temperatur-token på flow-kortet «En gnager ble fanget»."
+  },
+  "1.0.13": {
+    "en": "The last-synced time is now shown as a tile on the device instead of being tucked away in the settings.",
+    "no": "Sist synkronisert vises nå som en flis på enheten i stedet for å ligge gjemt i innstillingene."
   }
 }
