@@ -2,7 +2,7 @@
  * supported languages, and generate matching /locales files. Re-runnable. */
 const fs = require('fs');
 const path = require('path');
-const root = __dirname;
+const root = path.join(__dirname, '..');
 const LANGS = ['nl', 'de', 'fr', 'it', 'sv', 'es', 'da', 'ru', 'pl', 'ko', 'pt'];
 
 const T = {

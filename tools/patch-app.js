@@ -2,7 +2,7 @@
  * add the stale_hours setting, and bump the version. Idempotent. */
 const fs = require('fs');
 const path = require('path');
-const p = path.join(__dirname, 'app.json');
+const p = path.join(__dirname, '..', 'app.json');
 const a = JSON.parse(fs.readFileSync(p, 'utf8'));
 
 const dev = () => ({ name: 'device', type: 'device', filter: 'driver_id=trap' });

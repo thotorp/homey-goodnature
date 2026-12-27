@@ -1,12 +1,7 @@
 node_modules
-render-icons.js
-compose-product.js
-update-images.js
-translate-app.js
-patch-app.js
-trace-logo.js
-trace2.js
-compose-device.js
+tools/
+docs/
+README.md
 art
 assets/_appimage.svg
 drivers/trap/assets/_deviceimage.svg

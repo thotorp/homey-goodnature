@@ -1,8 +1,8 @@
 /* Build-time only: build the app + device PNGs from the A24 product shot.
- * npm install sharp --no-save && node compose-product.js  (sharp removed after). */
+ * npm install sharp --no-save && node tools/compose-product.js  (sharp removed after). */
 const sharp = require('sharp');
 const path = require('path');
-const root = __dirname;
+const root = path.join(__dirname, '..');
 const A24 = path.join(root, 'art', 'a24.png');
 
 // Product centred on a white canvas at the given aspect (store images).

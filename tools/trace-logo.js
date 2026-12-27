@@ -1,5 +1,5 @@
 const sharp=require('sharp'); const potrace=require('potrace'); const fs=require('fs'); const path=require('path');
-const root=__dirname;
+const root = path.join(__dirname, '..');
 (async()=>{
   const bin = await sharp(path.join(root,'art','logo.png')).resize(1200,1200,{fit:'fill'}).greyscale().threshold(190).negate().png().toBuffer();
   const svg = await new Promise((res,rej)=>potrace.trace(bin,{color:'#ffffff',background:'#F26522',threshold:128,turdSize:2,optTolerance:0.4},(e,s)=>e?rej(e):res(s)));

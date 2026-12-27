@@ -1,9 +1,9 @@
 /* Build-time only: rasterize the SVG art into the PNGs Homey requires.
- * Run with: npm install sharp --no-save && node render-icons.js
+ * Run with: npm install sharp --no-save && node tools/render-icons.js
  * sharp is NOT a runtime dependency and is removed afterwards. */
 const sharp = require('sharp');
 const path = require('path');
-const root = __dirname;
+const root = path.join(__dirname, '..');
 
 async function render(src, out, w, h) {
   await sharp(path.join(root, src), { density: 384 })

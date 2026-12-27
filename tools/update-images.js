@@ -1,4 +1,4 @@
-const sharp=require('sharp'); const path=require('path'); const root=__dirname;
+const sharp=require('sharp'); const path=require('path'); const root = path.join(__dirname, '..');
 const forest=path.join(root,'art','forest.webp');
 async function cover(out,w,h){ await sharp(forest).resize(w,h,{fit:'cover',position:'attention'}).png().toFile(path.join(root,out)); console.log('app',out,`${w}x${h}`);}
 (async()=>{

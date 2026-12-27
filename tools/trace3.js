@@ -1,5 +1,5 @@
 const sharp=require('sharp'),potrace=require('potrace'),fs=require('fs'),path=require('path');
-const root=__dirname;
+const root = path.join(__dirname, '..');
 (async()=>{
   const bin=await sharp(path.join(root,'art','logo.png')).resize(1200,1200,{fit:'fill'}).greyscale().threshold(190).negate().png().toBuffer();
   // wordmark only: no background rect -> transparent; Homey tints it white on the brand circle

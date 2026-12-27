@@ -1,5 +1,5 @@
 const sharp=require('sharp'); const ImageTracer=require('imagetracerjs'); const fs=require('fs'); const path=require('path');
-const root=__dirname;
+const root = path.join(__dirname, '..');
 (async()=>{
   const {data,info}=await sharp(path.join(root,'art','logo.png')).resize(680,680,{fit:'fill'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const imgd={width:info.width,height:info.height,data:new Uint8ClampedArray(data)};

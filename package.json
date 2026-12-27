@@ -1,6 +1,6 @@
 {
   "name": "com.thomastorp.goodnature",
-  "version": "1.0.0",
+  "version": "1.0.13",
   "main": "app.js",
   "license": "MIT"
 }

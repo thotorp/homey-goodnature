@@ -1,4 +1,4 @@
-const sharp=require('sharp'); const path=require('path'); const root=__dirname;
+const sharp=require('sharp'); const path=require('path'); const root = path.join(__dirname, '..');
 const CAP=path.join(root,'art','smartcap.png');
 async function sq(out,s){
   const pad=Math.round(s*0.08);

@@ -1,40 +1,77 @@
 # Goodnature for Homey
 
-Unofficial [Homey](https://homey.app) app for **Goodnature A24** self-resetting traps.
+Unofficial [Homey](https://homey.app) app for **Goodnature A24** self-resetting
+traps: kills, CO₂ and lure status.
 
-Repo: https://github.com/thotorp/homey-goodnature
+> **Requires a Goodnature Smart Cap.** The Smart Cap (the connected counter,
+> previously sold as *Chirp*) counts strikes and syncs them over Bluetooth to the
+> Goodnature phone app. A plain A24 has no electronics, so without it there is
+> nothing for Homey to read.
 
-## Requires a Goodnature Smart Cap
+## Install
 
-This app reads data that only exists if a **Goodnature Smart Cap** (the connected counter, previously sold as *Chirp*) is fitted to your A24 and set up in the Goodnature app. The Smart Cap counts strikes and syncs them over Bluetooth to the Goodnature app, which syncs to Goodnature's cloud. A plain A24 has no electronics, so without the Smart Cap there is nothing for Homey to read.
+Test version in the Homey App Store:
+<https://homey.app/a/com.thomastorp.goodnature/test/>
+
+## Screenshots
+
+<p>
+  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="Trap status" width="250"></a>
+</p>
 
 ## What it shows
 
-It signs in with your Goodnature account and creates a device per trap:
+The app signs in with your Goodnature account and creates one device per trap:
 
 | Capability | Meaning |
-|------------|---------|
-| **Kills** | Total catches (with Insights history) |
-| **CO₂ left** | Strikes remaining on the current CO₂ canister (A24 = up to 24 per canister) |
-| **Lure left** | Days of automatic lure remaining (pump lasts ~6 months) |
-| **Lure level** | The same as a 0–100 % value, for graphs |
-| **Active** | Whether the trap is still reporting (synced recently) |
+| --- | --- |
+| **Kills** | Total catches, with Insights history |
+| **CO₂ left** | Strikes remaining on the current canister (up to 24 on an A24) |
+| **Lure left** | Days of automatic lure remaining (a pump lasts about 6 months) |
+| **Lure level** | The same as a 0 to 100 % value, for graphs |
+| **Active** | Whether the trap has synced recently |
+| **CO₂ low**, **Lure low** | Warnings at the thresholds you set |
+| **Temperature at last catch** | As recorded by the Smart Cap |
+| **Last synced** | When the trap last reached Goodnature's cloud |
 
-**Flow** — triggers: *a rodent was caught*, *CO₂/lure running low*, *CO₂ canister changed*, *lure changed*, *trap stopped / resumed reporting*. Conditions: CO₂ left below, lure days left below, total kills above, trap is reporting. Action: *refresh now*. CO₂ capacity (24), lure lifespan (180 days) and the "not reporting" threshold are adjustable per device.
+CO₂ capacity, lure lifespan, both warning thresholds and the "not reporting"
+limit are adjustable per device.
+
+## Flow cards
+
+| Type | Card |
+| --- | --- |
+| Trigger | A rodent was caught |
+| Trigger | CO₂ is running low, Lure is running low |
+| Trigger | CO₂ canister was changed, Lure was changed |
+| Trigger | Trap stopped reporting, Trap started reporting again |
+| Condition | CO₂ left is / is not below |
+| Condition | Lure days left is / is not below |
+| Condition | Total kills is / is not above |
+| Condition | Trap is / is not reporting |
+| Action | Refresh now |
 
 ## How it works
 
-The Smart Cap counts strikes locally and sends them over Bluetooth to the Goodnature phone app, which syncs to Goodnature's cloud. This app polls that cloud API, so values are as fresh as the last phone sync — great for traps near the house, less live for remote ones.
+```
+Smart Cap  ──Bluetooth──▶  Goodnature phone app  ──▶  Goodnature cloud  ◀──poll──  Homey
+```
 
-This is a community project, reverse-engineered from the Android app, and is **not affiliated with Goodnature**.
+Values are as fresh as the last phone sync: great for traps near the house, less
+live for remote ones.
 
 ## Development
 
 ```bash
-homey app install     # install on your own Homey
-homey app validate    # validate before publishing
+homey app validate --level publish
+homey app install
 ```
+
+`tools/` holds the build-time scripts for artwork and translations. They need
+`sharp`, and some of them source artwork that is not in the repository. None of
+it is needed to run the app.
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE). A community project, reverse-engineered from the
+Android app and not affiliated with Goodnature.
