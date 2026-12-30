@@ -39,6 +39,8 @@ self-resetting traps, and tells you when one of them needs attention.
   <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="Trap status" width="250"></a>
 </p>
 
+The numbers are sample values.
+
 ## What it shows
 
 | Capability | Meaning |
